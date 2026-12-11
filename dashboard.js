@@ -1,0 +1,28 @@
+window.S = window.S || {};
+S.modules = S.modules || {};
+S.modules.dashboard = (() => {
+  const esc = s => S.utils.esc(String(s ?? ''));
+  function render(el) {
+    const data=S.store.data(), all=data.dreams||[], dreams=S.utils.filterByPeriod(all);
+    const score=S.analytics.score.aggregate(dreams);
+    const entities=S.graph.engine.collectEntities(dreams);
+    const insights=S.modules.insights?.compute?.().slice(0,4)||[];
+    const active=(data.experiments||[]).filter(e=>e.status==='active').slice(0,3);
+    const dates=S.modules.night?.allDates?.()||[];
+    const lastNight=dates[0]?S.modules.night.episode(dates[0]):null;
+    const recent=dreams.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+    const p=S.store.period();
+    const axisBars=score.axes.filter(a=>a.score!=null).map(a=>`<div class="axis-row"><div class="axis-label"><span>${a.icon} ${esc(a.short)}</span><b>${a.score}</b></div><div class="axis-track"><i style="width:${a.score}%"></i></div></div>`).join('');
+    const last7=all.filter(d=>d.date&&new Date(d.date+'T23:59:59')>=new Date(Date.now()-7*86400000));
+    const coverage=all.length?Math.round(all.filter(d=>S.analytics.score.dream(d).score!=null).length/all.length*100):0;
+    el.innerHTML=`<div class="hero hero-dashboard"><div class="hero-orbit"></div><div class="hero-kicker">STELLAR · COGNITIVE OBSERVATORY</div><h1>Наблюдай. Сравнивай. Исследуй.</h1><p>Единое пространство для дневника сновидений, многомерной аналитики и исследовательских экспериментов.</p><div class="hero-actions"><button class="btn btn-primary" onclick="S.modules.journal.newDream()">＋ Записать сон</button><button class="btn" onclick="S.router.navigate('profile')">Мой профиль</button><button class="btn" onclick="S.router.navigate('stella')">Открыть Stella AI</button></div></div>
+      ${S.modules.period?.barHtml('dashboard')||''}
+      <div class="grid-4 dashboard-kpis"><div class="kpi"><b>${all.length}</b><span>Всего записей</span></div><div class="kpi"><b>${last7.length}</b><span>За последние 7 дней</span></div><div class="kpi"><b>${entities.characters.length}</b><span>Персонажей</span></div><div class="kpi"><b>${active.length}</b><span>Активных экспериментов</span></div></div>
+      <div class="grid-2 dashboard-main" style="margin-top:12px"><section class="card score-overview"><div class="card-topline"><div><div class="card-h">Индекс сновидений</div><p class="view-sub">Средний многомерный индекс за выбранный период</p></div><button class="btn btn-sm" onclick="S.router.navigate('profile')">Подробный профиль ↗</button></div><div class="score-big">${score.mean==null?'—':score.mean}<small>/100</small></div><div class="score-foot">${score.count} ${score.count===1?'оценённая запись':'оценённых записей'} · заполненность архива ${coverage}%</div>${axisBars||'<p class="view-sub">Заполни характеристики хотя бы по трём направлениям, чтобы получить общий индекс.</p>'}</section>
+      <section class="card"><div class="card-topline"><div><div class="card-h">Быстрый доступ</div><p class="view-sub">Основные рабочие пространства</p></div></div><div class="quick-grid"><button onclick="S.router.navigate('journal')"><b>Дневник</b><span>Новая запись и архив</span></button><button onclick="S.router.navigate('analytics')"><b>Аналитика</b><span>Паттерны и сравнения</span></button><button onclick="S.router.navigate('mindcorpus')"><b>MindCorpus</b><span>Личный корпус знаний и 3D-мозг</span></button><button onclick="S.router.navigate('lab')"><b>Лаборатория</b><span>Гипотезы и эксперименты</span></button><button onclick="S.router.navigate('reports')"><b>Отчёты</b><span>Сводки и экспорт</span></button><button onclick="S.router.navigate('insights')"><b>Инсайты</b><span>Автоматические сигналы</span></button></div></section></div>
+      <div class="grid-2" style="margin-top:12px"><section class="card"><div class="card-h">Последние сны</div>${recent.map(d=>{const r=S.analytics.score.dream(d);return `<div class="list-item" onclick="S.modules.journal.edit('${esc(d.id)}')"><div class="row-between"><b>${esc(d.title||'Без названия')}</b><span class="score-pill ${r.score==null?'score-na':''}">${r.score==null?'—':r.score+'/100'}</span></div><p>${esc(d.date||'')} · ${(d.tags||[]).slice(0,3).map(esc).join(' · ')}</p></div>`}).join('')||'<div class="empty">Архив пока пуст. Начни с первой записи.</div>'}<button class="btn btn-sm" onclick="S.router.navigate('journal')">Открыть архив →</button></section>
+      <section class="card"><div class="card-h">Исследовательская лента</div>${insights.map(i=>`<div class="insight-line"><span class="insight-dot ${i.level==='alert'?'alert':i.level==='warn'?'warn':''}"></span><p>${esc(i.text)}</p></div>`).join('')||'<p class="view-sub">Пока нет наблюдений.</p>'}<div class="divider-soft"></div><div class="card-h">Активные эксперименты</div>${active.map(e=>`<div class="list-item" onclick="S.router.navigate('lab')"><b>${esc(e.title)}</b><p>${esc((e.hypothesis||'').slice(0,110))}</p></div>`).join('')||'<p class="view-sub">Нет активных экспериментов.</p>'}</section></div>
+      ${lastNight?`<section class="card" style="margin-top:12px"><div class="card-h">Последний эпизод · ${esc(lastNight.date||'')}</div><p class="view-sub">Снов: ${lastNight.dreams.length} · экспериментальных логов: ${lastNight.experimentLogs.length}</p>${lastNight.dreams.slice(0,3).map(d=>`<div class="list-item" onclick="S.modules.journal.edit('${esc(d.id)}')"><b>${esc(d.title||'Без названия')}</b></div>`).join('')}<button class="btn btn-sm" onclick="S.router.navigate('night')">Открыть эпизод</button></section>`:''}`;
+  }
+  return {render};
+})();
