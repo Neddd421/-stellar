@@ -31,10 +31,11 @@ S.db = (() => {
       myCourses: [],
       stellaChats: [],
       scenes: [],
+      memoryDecisions: [],
       backupMeta: { lastExportAt: null, remindEveryDays: 7 },
       changelog: [],
       researchSession: { focus: [], experimentId: null, note: '' },
-      settings: { stellaEndpoint: '', stellaModel: '', stellaProvider: 'auto', embeddingsEndpoint: '', dreamscapeAIProvider: 'auto', dreamscapeAllowRemoteRuntime: false, dreamscapeAIEndpoint: '', dreamscapeAIModel: 'Qwen3-1.7B-q4f16_1-MLC', dreamscapeAISystemPrompt: '' },
+      settings: { stellaEndpoint: '', stellaModel: '', stellaProvider: 'auto', embeddingsEndpoint: '', dreamscapeAIProvider: 'embedded', dreamscapeAllowRemoteRuntime: false, dreamscapeAIEndpoint: '', dreamscapeAIModel: 'Qwen3-1.7B-q4f16_1-MLC', dreamscapeAISystemPrompt: '' },
       days: null,
       legacyDays: null
     };
@@ -108,13 +109,13 @@ S.db = (() => {
       const savedSettings = d.settings && typeof d.settings === 'object' ? d.settings : {};
       d.settings = { ...defaultData().settings, ...savedSettings };
       // Preserve the pre-v4.5 behaviour for existing profiles that never selected a provider.
-      if (!Object.hasOwn(savedSettings, 'dreamscapeAIProvider')) d.settings.dreamscapeAIProvider = 'webllm';
+      if (!Object.hasOwn(savedSettings, 'dreamscapeAIProvider')) d.settings.dreamscapeAIProvider = 'embedded';
       if (!Object.hasOwn(savedSettings, 'stellaProvider')) d.settings.stellaProvider = savedSettings.stellaEndpoint ? 'legacy-endpoint' : 'webllm';
       migrateLegacyDays(d);
       d.dreams = d.dreams.map(normalizeDream);
       d.schemaVersion = Math.max(41, Number(d.schemaVersion)||0);
       d.architectureVersion = '4.6.0';
-      if (!d.settings.dreamscapeAIProvider || d.settings.dreamscapeAIProvider === 'ollama') d.settings.dreamscapeAIProvider = 'webllm';
+      if (!d.settings.dreamscapeAIProvider || d.settings.dreamscapeAIProvider === 'ollama') d.settings.dreamscapeAIProvider = 'embedded';
       if (!d.settings.dreamscapeAIModel || d.settings.dreamscapeAIModel === 'qwen3:8b') d.settings.dreamscapeAIModel = 'Qwen3-1.7B-q4f16_1-MLC';
       return d;
     } catch (e) {
@@ -176,9 +177,9 @@ S.db = (() => {
     const source=data||{},d={...defaultData(),...source};
     const savedSettings=source.settings&&typeof source.settings==='object'?source.settings:{};
     d.settings={...defaultData().settings,...savedSettings};
-    if(!Object.hasOwn(savedSettings,'dreamscapeAIProvider'))d.settings.dreamscapeAIProvider='webllm';
+    if(!Object.hasOwn(savedSettings,'dreamscapeAIProvider'))d.settings.dreamscapeAIProvider='embedded';
     if(!Object.hasOwn(savedSettings,'stellaProvider'))d.settings.stellaProvider=savedSettings.stellaEndpoint?'legacy-endpoint':'webllm';
-    if(!d.settings.dreamscapeAIProvider||d.settings.dreamscapeAIProvider==='ollama')d.settings.dreamscapeAIProvider='webllm';
+    if(!d.settings.dreamscapeAIProvider||d.settings.dreamscapeAIProvider==='ollama')d.settings.dreamscapeAIProvider='embedded';
     ['dreams','mindCorpusEntries','mindCorpusAnnotations','nexusMemorySnapshots','nexusIdeas','nexusProjects','nexusAgentReports','nexusBriefings','nexusScenarios','sleepLogs','researchNotes','evidenceClaims','knowledgeEntries','lifeEvents','multimodalEntries','savedResearchQueries','hypotheses','experiments','experimentLogs','chains','media','myCourses','stellaChats','scenes','entities','relationships','aiHistory','research','changelog'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
     migrateLegacyDays(d); d.dreams=d.dreams.map(normalizeDream);
     d.schemaVersion=41; d.architectureVersion='4.6.0';

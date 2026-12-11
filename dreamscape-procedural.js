@@ -51,7 +51,8 @@ S.dreamscape.procedural = (() => {
   }
 
   function part(type, dimensions, position, role = 'body') {
-    return { type, dimensions, position, role };
+    return {
+      type, dimensions, position, role };
   }
 
   /** Return bounded, deterministic primitives for a named object shape. */
@@ -214,5 +215,65 @@ S.dreamscape.procedural = (() => {
     };
   }
 
-  return { describeObject, resolvePosition, auditGraph, resolveShape };
+  
+  // Phase 5: visual reconstruction modes
+  const VISUAL_MODES = Object.freeze({
+    blockout: {
+      id: 'blockout',
+      label: 'BLOCKOUT',
+      description: 'Простые формы без деталей',
+      materialStyle: 'matte',
+      showLabels: false,
+      distort: false,
+      edgeContrast: 0.3
+    },
+    schematic: {
+      id: 'schematic',
+      label: 'SCHEMATIC',
+      description: 'Архитектурная схема с подписями и связями',
+      materialStyle: 'wire-accent',
+      showLabels: true,
+      distort: false,
+      edgeContrast: 0.85
+    },
+    dreamlike: {
+      id: 'dreamlike',
+      label: 'DREAMLIKE',
+      description: 'Нестандартные пропорции и искажения только по желанию',
+      materialStyle: 'soft',
+      showLabels: true,
+      distort: true,
+      edgeContrast: 0.5
+    }
+  });
+
+  function getVisualMode(modeId) {
+    return VISUAL_MODES[modeId] || VISUAL_MODES.schematic;
+  }
+
+  function applyModeToPrimitives(primitives, modeId) {
+    const mode = getVisualMode(modeId);
+    if (!Array.isArray(primitives)) return [];
+    return primitives.map((p, index) => {
+      const next = { ...p };
+      if (mode.distort && modeId === 'dreamlike') {
+        // Mild non-destructive visual exaggeration for preview only; source dimensions stay intact.
+        const scale = 1 + ((index % 5) - 2) * 0.03;
+        if (Array.isArray(next.dimensions)) {
+          next.displayDimensions = next.dimensions.map(v =>
+            typeof v === 'number' && Number.isFinite(v) ? Number((v * scale).toFixed(3)) : v
+          );
+        }
+      } else if (Array.isArray(next.dimensions)) {
+        next.displayDimensions = next.dimensions.slice();
+      }
+      next.visualMode = mode.id;
+      next.showLabel = mode.showLabels;
+      next.materialStyle = mode.materialStyle;
+      next.edgeContrast = mode.edgeContrast;
+      return next;
+    });
+  }
+
+return { describeObject, resolvePosition, auditGraph, resolveShape, VISUAL_MODES, getVisualMode, applyModeToPrimitives };
 })();
