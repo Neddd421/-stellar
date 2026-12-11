@@ -1,0 +1,15 @@
+{
+  "name": "stellar-nexus-intelligence-universe",
+  "version": "4.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test:providers": "node tests__provider-router-regression.cjs",
+    "test:existing": "node tests__3d-graph-smoke.cjs && node tests__architecture-smoke.cjs && node tests__idb-open-retry.cjs && node tests__idb-queue-regression.cjs && node tests__local-ai-runtime-regression.cjs && node tests__local-ai-smoke.cjs && node tests__mindcorpus-smoke.cjs && node tests__native-ai-smoke.cjs && node tests__nexus-audit-regression.cjs && node tests__nexus-smoke.cjs && node tests__regression-v41.cjs && node tests__regression-v43.cjs && node tests__secure-vault-smoke.cjs && node tests__store-save-status.cjs && node tests__unified-memory-smoke.cjs && node tests__v44-expansion-smoke.cjs",
+    "test": "node tests__provider-router-regression.cjs && node tests__dreamscape-json-regression.cjs && node tests__dreamscape-procedural-regression.cjs && node tests__dreamscape-import-policy-regression.cjs && node tests__expert-council-regression.cjs && node tests__provider-migration-regression.cjs && node tests__prompt-registry-regression.cjs && node tests__server-smoke.cjs && npm run test:existing"
+  }
+}

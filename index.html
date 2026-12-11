@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>STELLAR v4.6 — NEXUS Personal Intelligence Universe</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <button class="icon-btn sidebar-toggle" id="btnSidebar" aria-label="Меню">☰</button>
+    <div class="brand"><span class="brand-mark"></span><span class="brand-text">STELLAR <span style="font-weight:500;opacity:.65;font-size:.82em">v4.6</span></span></div>
+    <div class="header-mid"><div class="command-hint">Cognitive Observatory</div></div>
+    <div class="header-actions">
+      <input id="hdrSearch" placeholder="Поиск…" style="max-width:140px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:inherit;font-size:.8rem" onkeydown="if(event.key==='Enter')S.modules.search.fromHeader()">
+      <span class="pill" id="saveStatus">локально</span>
+      <button class="icon-btn" id="btnExport" title="Экспорт">↓</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-label">01 · Обзор</div>
+    <button class="nav-item active" data-view="dashboard"><span class="nav-ico">◈</span> Главная</button>
+    <button class="nav-item" data-view="profile"><span class="nav-ico">◉</span> Профиль сновидений</button>
+    <button class="nav-item" data-view="digest"><span class="nav-ico">☰</span> Дайджест</button>
+    <button class="nav-item" data-view="session"><span class="nav-ico">◎</span> Сессия</button>
+    <button class="nav-item" data-view="night"><span class="nav-ico">☾</span> Эпизод ночи</button>
+    <button class="nav-item" data-view="insights"><span class="nav-ico">✦</span> Инсайты</button>
+    <div class="nav-label">02 · Мои сны</div>
+    <button class="nav-item" data-view="journal"><span class="nav-ico">▤</span> Дневник и архив</button>
+    <button class="nav-item" data-view="sleep"><span class="nav-ico">☾</span> Сон и отдых</button>
+    <button class="nav-item" data-view="search"><span class="nav-ico">⌕</span> Поиск</button>
+    <button class="nav-item" data-view="media"><span class="nav-ico">◻</span> Медиа</button>
+    <div class="nav-label">03 · Аналитика</div>
+    <button class="nav-item" data-view="analytics"><span class="nav-ico">▥</span> Аналитический центр</button>
+    <button class="nav-item" data-view="radar"><span class="nav-ico">◎</span> Радар метрик</button>
+    <button class="nav-item" data-view="compare"><span class="nav-ico">⇄</span> Сравнение снов</button>
+    <button class="nav-item" data-view="periodCompare"><span class="nav-ico">⇄</span> Сравнение периодов</button>
+    <button class="nav-item" data-view="heatmap"><span class="nav-ico">▦</span> Календарь</button>
+    <button class="nav-item" data-view="patterns"><span class="nav-ico">▣</span> Паттерны</button>
+    <button class="nav-item" data-view="mindcorpus"><span class="nav-ico">✧</span> MindCorpus</button>
+    <button class="nav-item" data-view="dreamsim"><span class="nav-ico">◉</span> DREAMSCAPE</button>
+    <button class="nav-item" data-view="chains"><span class="nav-ico">⟶</span> Цепочки и мотивы</button>
+    <button class="nav-item" data-view="entities"><span class="nav-ico">◇</span> Сущности</button>
+    <button class="nav-item" data-view="entity"><span class="nav-ico">◇</span> Досье сущности</button>
+    <button class="nav-item" data-view="timeline"><span class="nav-ico">▤</span> Таймлайн сущности</button>
+    <button class="nav-item" data-view="architecture"><span class="nav-ico">⌘</span> Архитектура 3.0</button>
+    <div class="nav-label">04 · Исследования</div>
+    <button class="nav-item" data-view="lab"><span class="nav-ico">⊕</span> Лаборатория</button>
+    <button class="nav-item" data-view="hypotheses"><span class="nav-ico">?</span> Гипотезы</button>
+    <button class="nav-item" data-view="courses"><span class="nav-ico">🎓</span> Курсы</button>
+    <button class="nav-item" data-view="stella"><span class="nav-ico">✧</span> Stella AI</button>
+    <button class="nav-item" data-view="reports"><span class="nav-ico">☰</span> Отчёты</button>
+    <div class="nav-label">06 · STELLAR Research 3.0</div>
+    <button class="nav-item" data-view="research"><span class="nav-ico">⊙</span> Научная достоверность</button>
+    <button class="nav-item" data-view="experiments"><span class="nav-ico">⚗</span> Центр экспериментов</button>
+    <button class="nav-item" data-view="multimedia"><span class="nav-ico">◫</span> Мультимодальный дневник</button>
+    <button class="nav-item" data-view="patternLab"><span class="nav-ico">⌘</span> Pattern Detection</button>
+    <button class="nav-item" data-view="lifeTimeline"><span class="nav-ico">⌁</span> Хронология жизни</button>
+    <button class="nav-item" data-view="knowledge"><span class="nav-ico">▧</span> База знаний</button>
+    <button class="nav-item" data-view="dataQuality"><span class="nav-ico">✓</span> Центр качества данных</button>
+    <button class="nav-item" data-view="researchStudio"><span class="nav-ico">▤</span> Research Studio</button>
+    <div class="nav-label">05 · NEXUS Intelligence</div>
+    <button class="nav-item" data-view="nexus"><span class="nav-ico">✧</span> STELLAR NEXUS</button>
+    <div class="nav-label">06 · Система</div>
+    <button class="nav-item" data-view="changelog"><span class="nav-ico">↻</span> История изменений</button>
+    <button class="nav-item" data-view="integrity"><span class="nav-ico">✓</span> Целостность данных</button>
+    <button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span> Настройки</button>
+  </nav>
+  <main class="main">
+    <div class="view-host">
+      <div class="view active" id="view-dashboard"></div>
+      <div class="view" id="view-profile"></div>
+      <div class="view" id="view-analytics"></div>
+      <div class="view" id="view-digest"></div>
+      <div class="view" id="view-session"></div>
+      <div class="view" id="view-night"></div>
+      <div class="view" id="view-journal"></div>
+      <div class="view" id="view-sleep"></div>
+      <div class="view" id="view-insights"></div>
+      <div class="view" id="view-search"></div>
+      <div class="view" id="view-mindcorpus"></div>
+      <div class="view" id="view-dreamsim"></div>
+      <div class="view" id="view-chains"></div>
+      <div class="view" id="view-radar"></div>
+      <div class="view" id="view-compare"></div>
+      <div class="view" id="view-periodCompare"></div>
+      <div class="view" id="view-heatmap"></div>
+      <div class="view" id="view-patterns"></div>
+      <div class="view" id="view-entities"></div>
+      <div class="view" id="view-entity"></div>
+      <div class="view" id="view-timeline"></div>
+      <div class="view" id="view-lab"></div>
+      <div class="view" id="view-courses"></div>
+      <div class="view" id="view-hypotheses"></div>
+      <div class="view" id="view-stella"></div>
+      <div class="view" id="view-reports"></div>
+      <div class="view" id="view-media"></div>
+      <div class="view" id="view-changelog"></div>
+      <div class="view" id="view-integrity"></div>
+      <div class="view" id="view-settings"></div>
+      <div class="view" id="view-architecture"></div>
+      <div class="view" id="view-research"></div>
+      <div class="view" id="view-experiments"></div>
+      <div class="view" id="view-multimedia"></div>
+      <div class="view" id="view-patternLab"></div>
+      <div class="view" id="view-lifeTimeline"></div>
+      <div class="view" id="view-knowledge"></div>
+      <div class="view" id="view-dataQuality"></div>
+      <div class="view" id="view-researchStudio"></div>
+      <div class="view" id="view-nexus"></div>
+    </div>
+  </main>
+</div>
+<script src="three.min.js"></script>
+<script src="utils.js"></script>
+<script src="store.js"></script>
+<script src="db.js"></script>
+<script src="router.js"></script>
+<script src="data-metrics.js"></script>
+<script src="score.js"></script>
+<script src="data-courses.js"></script>
+<script src="data-courses-expansion.js"></script>
+<script src="engine.js"></script>
+<script src="algorithms.js"></script>
+<script src="mindcorpus-viz.js"></script>
+<script src="mindcorpus-core.js"></script>
+<script src="dreamscape.js"></script>
+<script src="period.js"></script>
+<script src="dashboard.js"></script>
+<script src="profile.js"></script>
+<script src="analytics-hub.js"></script>
+<script src="digest.js"></script>
+<script src="session.js"></script>
+<script src="night.js"></script>
+<script src="journal.js"></script>
+<script src="sleep.js"></script>
+<script src="insights.js"></script>
+<script src="search.js"></script>
+<script src="mindcorpus.js"></script>
+<script src="nexus.js"></script>
+<script src="dreamscape-system-prompt.js"></script>
+<script src="prompt-registry.js"></script>
+<script src="dreamscape-schema.js"></script>
+<script src="dreamscape-procedural.js"></script>
+<script src="dreamscape-local-ai.js"></script>
+<script src="dreamsim.js"></script>
+<script src="chains.js"></script>
+<script src="radar.js"></script>
+<script src="compare.js"></script>
+<script src="period-compare.js"></script>
+<script src="heatmap.js"></script>
+<script src="patterns.js"></script>
+<script src="entities.js"></script>
+<script src="entity-profile.js"></script>
+<script src="entity-timeline.js"></script>
+<script src="data-experiments.js"></script>
+<script src="lab.js"></script>
+<script src="courses.js"></script>
+<script src="hypotheses.js"></script>
+<script src="stella.js"></script>
+<script src="reports.js"></script>
+<script src="media.js"></script>
+<script src="changelog.js"></script>
+<script src="integrity.js"></script>
+<script src="settings.js"></script>
+<script src="core-events.js"></script>
+<script src="infrastructure-idb.js"></script>
+<script src="secure-vault.js"></script>
+<script src="domain-repositories.js"></script>
+<script src="analytics-versions.js"></script>
+<script src="analytics-runtime.js"></script>
+<script src="ai-orchestrator.js"></script>
+<script src="nexus-expert-council.js"></script>
+<script src="security.js"></script>
+<script src="architecture.js"></script>
+<script src="research-suite.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

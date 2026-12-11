@@ -1,0 +1,32 @@
+{
+  "name": "STELLAR 4.6 — NEXUS Intelligence Universe",
+  "short_name": "STELLAR 4.6",
+  "description": "STELLAR NEXUS personal intelligence universe; MindCorpus local-first knowledge archive + DREAMSCAPE Native AI: dream journal, multidimensional scoring, evidence ledger, experiments, multimodal capture, pattern detection, life timeline, knowledge base and research studio",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050711",
+  "theme_color": "#090e1c",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');const root=path.resolve(__dirname);
+const records=[
+ {id:'dream:d1',sourceKey:'dream:d1',sourceId:'d1',sourceType:'dream',source:'Сны',title:'Мост над рекой',content:'Я шёл по мосту над рекой в тумане',date:'2026-02-01',tags:['мост','река','вода'],ai:{entities:['река','переход']},raw:{id:'d1',relatedIds:['l1']}},
+ {id:'knowledge:k1',sourceKey:'knowledge:k1',sourceId:'k1',sourceType:'knowledge',source:'База знаний',title:'Символика переходов',content:'Переходы через воду и мосты',date:'2026-02-02',tags:['мост','река','переход'],ai:{entities:['переход']},raw:{id:'k1'}},
+ {id:'life:l1',sourceKey:'life:l1',sourceId:'l1',sourceType:'life',source:'События жизни',title:'Переезд',content:'Переход в новый город',date:'2026-02-03',tags:['переход','изменение'],raw:{id:'l1'}}
+];
+const data={lifeEvents:[{id:'l1',title:'Переезд',date:'2026-02-03'}],nexusProjects:[],nexusIdeas:[],nexusMemorySnapshots:[],nexusAgentReports:[]};let savedSnapshot=null;
+const c={console,Math,Date,Map,Set,Promise,JSON,Object,Array,String,Number,Boolean,RegExp,Error,TypeError,Uint8Array,TextEncoder,TextDecoder,crypto:globalThis.crypto,btoa,atob,confirm:()=>true,alert:()=>{},setTimeout,document:{getElementById:()=>null}};c.window=c;c.S={utils:{esc:s=>String(s??''),toast:()=>{}},store:{data:()=>data,updateData:fn=>fn(data),set:()=>{}},memory:{},db:{migrate:x=>x},security:{validateArchive:()=>({valid:true})},infrastructure:{idb:{saveMemorySnapshot:async x=>{savedSnapshot=x},getMemorySnapshot:async()=>savedSnapshot,exportMemorySnapshots:async()=>[savedSnapshot]}}};
+vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'mindcorpus-core.js'),'utf8'),c);c.S.memory.corpus.records=()=>records;c.S.memory.corpus.search=(q,{limit=8}={})=>records.map((r,i)=>({...r,score:q.includes('мост')&&i<2?3-i:0})).filter(x=>x.score>0).slice(0,limit);for(const f of ['ai-orchestrator.js','nexus.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c);
+(async()=>{const ctx=c.S.ai.orchestrator.buildContext('мост',{limit:8});if(ctx.records.length<2)throw Error('Hybrid retrieval did not expand graph neighborhood');if(!ctx.records.some(x=>x.retrievalPath==='graph-expansion'))throw Error('Graph RAG did not return graph-expanded source');if(!ctx.guardrails.some(x=>x.includes('графа')))throw Error('Graph provenance guardrail missing');
+ const brief=c.S.nexus.makeBrief();if(!brief.html.includes('материалов'))throw Error('Daily briefing unavailable');
+ await c.S.nexus.snapshot();if(!savedSnapshot||savedSnapshot.records.length!==records.length||!data.nexusMemorySnapshots.length)throw Error('Full memory snapshot was not persisted');
+ for(const method of ['render','tab','snapshot','viewSnapshot','exportSnapshot','exportEvolution','saveConnection','newEvent','exportLife','addIdea','editIdea','promoteIdea','removeIdea','addProject','editProject','updateProject','removeProject','editEvent','generateScenarios','runAgents','startVoice','stopVoice','saveVoice','encryptBackup','decryptBackup','enableVault','disableVault','generateBriefing'])if(typeof c.S.nexus[method]!=='function')throw Error('Missing NEXUS action: '+method);
+ if(!fs.readFileSync(path.join(root,'infrastructure-idb.js'),'utf8').includes('VERSION=8'))throw Error('IndexedDB v7 migration missing');
+ if(!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('secure-vault.js'))throw Error('Secure vault bootstrap script missing');
+ if(!fs.readFileSync(path.join(root,'service-worker.js'),'utf8').includes('./secure-vault.js'))throw Error('Secure vault missing from offline cache');
+ if(!fs.readFileSync(path.join(root,'service-worker.js'),'utf8').includes('./nexus.js'))throw Error('NEXUS missing from offline cache');
+ console.log('NEXUS smoke PASS: graph-expanded retrieval, briefing, full Memory Time Machine snapshot, feature API, IndexedDB and offline registration');
+})().catch(e=>{console.error(e);process.exit(1)});

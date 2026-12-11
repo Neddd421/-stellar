@@ -1,0 +1,36 @@
+STELLAR v4.6 — FLAT ROOT ARCHIVE
+
+В архиве все файлы находятся непосредственно в корне. Вложенных каталогов нет.
+Файлы из бывших каталогов переименованы: разделитель пути заменён на двойное подчёркивание (__).
+
+Соответствие исходных путей и плоских имён:
+schemas/dreamscape-scene-graph.schema.json  ->  schemas__dreamscape-scene-graph.schema.json
+server/ai-providers.mjs  ->  server__ai-providers.mjs
+server/ai-router.mjs  ->  server__ai-router.mjs
+tests/3d-graph-smoke.cjs  ->  tests__3d-graph-smoke.cjs
+tests/architecture-smoke.cjs  ->  tests__architecture-smoke.cjs
+tests/dreamscape-import-policy-regression.cjs  ->  tests__dreamscape-import-policy-regression.cjs
+tests/dreamscape-json-regression.cjs  ->  tests__dreamscape-json-regression.cjs
+tests/dreamscape-procedural-regression.cjs  ->  tests__dreamscape-procedural-regression.cjs
+tests/expert-council-regression.cjs  ->  tests__expert-council-regression.cjs
+tests/idb-open-retry.cjs  ->  tests__idb-open-retry.cjs
+tests/idb-queue-regression.cjs  ->  tests__idb-queue-regression.cjs
+tests/local-ai-runtime-regression.cjs  ->  tests__local-ai-runtime-regression.cjs
+tests/local-ai-smoke.cjs  ->  tests__local-ai-smoke.cjs
+tests/mindcorpus-smoke.cjs  ->  tests__mindcorpus-smoke.cjs
+tests/native-ai-smoke.cjs  ->  tests__native-ai-smoke.cjs
+tests/nexus-audit-regression.cjs  ->  tests__nexus-audit-regression.cjs
+tests/nexus-smoke.cjs  ->  tests__nexus-smoke.cjs
+tests/prompt-registry-regression.cjs  ->  tests__prompt-registry-regression.cjs
+tests/provider-migration-regression.cjs  ->  tests__provider-migration-regression.cjs
+tests/provider-router-regression.cjs  ->  tests__provider-router-regression.cjs
+tests/regression-v41.cjs  ->  tests__regression-v41.cjs
+tests/regression-v43.cjs  ->  tests__regression-v43.cjs
+tests/secure-vault-smoke.cjs  ->  tests__secure-vault-smoke.cjs
+tests/server-smoke.cjs  ->  tests__server-smoke.cjs
+tests/store-save-status.cjs  ->  tests__store-save-status.cjs
+tests/unified-memory-smoke.cjs  ->  tests__unified-memory-smoke.cjs
+tests/v44-expansion-smoke.cjs  ->  tests__v44-expansion-smoke.cjs
+
+Для сохранения работы плоской сборки обновлены ссылки на backend-модули, тестовые скрипты
+и внутренний путь отдачи JSON Schema. Публичный URL схемы /schemas/dreamscape-scene-graph.schema.json сохранён.

@@ -1,0 +1,40 @@
+
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const c={console,Math,Date,Map,Set,Promise,JSON,Object,Array,String,Number,Boolean,RegExp,Error,TypeError,TextEncoder,Uint8Array};
+c.window=c;c.S={utils:{uid:()=> 'id_'+Math.random().toString(36).slice(2),splitList:x=>Array.isArray(x)?x:(x?String(x).split(',').map(s=>s.trim()).filter(Boolean):[]),esc:x=>String(x??'')}};c.crypto=require('crypto').webcrypto;
+vm.createContext(c);
+for(const f of ['core-events.js','score.js','engine.js','analytics-versions.js','security.js','db.js'])vm.runInContext(fs.readFileSync(path.join(path.resolve(__dirname),f),'utf8'),c,{filename:f});
+const events=[];c.S.core.events.on('dream:created',e=>events.push(e));
+c.S.core.events.emit('dream:created',{id:'d1'});
+if(events.length!==1)throw Error('event bus failed');
+const d={id:'d1',title:'Test dream',description:'A test dream with water and a bridge',metrics:{m1:{val:8},m3:{val:7},m4:{val:9},m7:{val:6},m8:{val:8},m12:{val:7}},tags:['water'],characters:['Alex'],locations:['bridge'],emotions:['fear'],objects:[],scenes:[],date:'2026-01-01'};
+const score=c.S.analytics.score.dream(d);
+if(score.score===null||score.axes.length!==7)throw Error('score engine regression');
+const d2={...d,id:'d2',title:'Second test dream',date:'2026-01-04',tags:['water','night']};
+const g1=c.S.graph.engine.build([d,d2]),g2=c.S.graph.engine.build([d,d2]);
+if(g1.nodes[0].x!==g2.nodes[0].x)throw Error('graph layout not deterministic');
+if(!g1.links.some(x=>(x.kind==='temporal'||(x.kinds||[]).includes('temporal'))))throw Error('temporal graph edge missing');
+const migrated=c.S.db.migrate({schemaVersion:18,dreams:[d],days:{'2025-12-01':{plot:'Legacy dream',tags:'old,water'}}});
+if(migrated.schemaVersion!==41||migrated.dreams.length!==2||!Array.isArray(migrated.mindCorpusEntries))throw Error('legacy migration failed');
+const val=c.S.security.validateArchive({dreams:[d],sleepLogs:[]});
+if(!val.valid)throw Error('archive validation failed');
+if(!c.S.analytics.versions.get('dream-score','1.7'))throw Error('score registry missing');
+
+const data={dreams:[d,d2],sleepLogs:[],researchNotes:[],evidenceClaims:[],knowledgeEntries:[],lifeEvents:[],multimodalEntries:[],savedResearchQueries:[],experiments:[],experimentLogs:[],media:[]};
+c.S.store={data:()=>data,updateData:fn=>fn(data)};
+c.S.utils.today=()=> '2026-12-10'; c.S.utils.toast=()=>{}; c.S.router={navigate:()=>{}}; const formValues={evTitle:'Observed recurring bridge',evType:'observation',evDreams:'d1,d2',evSource:'',evConfidence:'medium',evRationale:'Two source entries',xpTitle:'Dream recall practice',xpHyp:'Practice may correlate with recall',xpMetric:'m2',xpPractice:'Morning note',xpBaseline:'4',xpDays:'7',xpDesign:'baseline-intervention',kbTitle:'Bridge symbol',kbType:'symbol',kbAuthor:'Self',kbUrl:'',kbTags:'bridge, water',kbDreams:'d1',kbBody:'Personal meaning',lifeTitle:'Research milestone',lifeDate:'2026-12-10',lifeType:'life',lifeDetail:'Test event'}; c.document={getElementById:id=>({value:formValues[id]??''})};
+c.S.analytics=c.S.analytics||{};
+vm.runInContext(fs.readFileSync(path.join(path.resolve(__dirname),'research-suite.js'),'utf8'),c,{filename:'research-suite.js'});
+const suite=c.S.research;
+if(!suite||Object.keys(suite).length!==8)throw Error('research suite modules missing');
+if(suite.quality.scan().issues.length!==0)throw Error('quality audit false positive on clean sample');
+if(suite.studio.metric(d,'score')!==score.score)throw Error('research studio scoring mismatch');
+if(suite.studio.metric(d,'visual')==null)throw Error('research studio axis mapping failed');
+suite.evidence.add(); suite.experiments.add(); suite.knowledge.add(); suite.timeline.add();
+if(data.evidenceClaims.length!==1||data.experiments.length!==1||data.knowledgeEntries.length!==1||data.lifeEvents.length!==1)throw Error('research suite CRUD failed');
+const html=fs.readFileSync(path.join(path.resolve(__dirname),'index.html'),'utf8');
+for(const route of ['research','experiments','multimedia','patternLab','lifeTimeline','knowledge','dataQuality','researchStudio','mindcorpus'])if(!html.includes('data-view="'+route+'"')||!html.includes('id="view-'+route+'"'))throw Error('missing integrated route '+route);
+
+const infra=fs.readFileSync(path.join(process.argv[2]||path.resolve(__dirname),'infrastructure-idb.js'),'utf8');
+if(!infra.includes('mediaBlobs')||!infra.includes('getMediaBlob'))throw Error('media blob store missing');
+console.log(JSON.stringify({eventBus:'ok',score:score.score,axes:score.axes.length,nodes:g1.nodes.length,links:g1.links.length,temporal:g1.links.filter(x=>(x.kind==='temporal'||(x.kinds||[]).includes('temporal'))).length,archive:'ok',migration:'ok',registry:'ok',researchSuite:Object.keys(suite).length,quality:'ok',studio:'ok',crud:'ok'}));

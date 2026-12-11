@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname);
+const source = fs.readFileSync(path.join(root, 'dreamsim.js'), 'utf8');
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'schemas__dreamscape-scene-graph.schema.json'), 'utf8'));
+const worker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+
+assert.ok(source.includes('MAX_BUFFER=25*1024*1024'));
+assert.ok(source.includes('MAX_ACCESSOR_COMPONENTS=6000000'));
+assert.ok(source.includes('2000000') && source.includes('16000000'));
+assert.ok(source.includes('GLTF node graph содержит цикл'));
+assert.ok(source.includes('GLTF node graph превышает лимит глубины 128'));
+assert.ok(source.includes('GLTF morph targets пока не поддерживаются'));
+assert.ok(source.includes('GLTF animations, skinning и обязательные extensions пока не поддерживаются'));
+assert.ok(source.includes('vertices.length>=500000'));
+assert.ok(source.includes('triangles.length>=200000'));
+assert.ok(source.includes('files.length>maxCount') && source.includes('maxFile=25*1024*1024') && source.includes('maxBatch=50*1024*1024'));
+assert.ok(source.includes('if(runtime?.scene!==scene){disposeResources(root);return;}'));
+assert.ok(source.includes("previewable=/\\.(png|jpe?g|webp|pdf)$/i.test(rec.name||'')"));
+assert.ok(schema.$defs.vector3.items.minimum === -1000 && schema.$defs.vector3.items.maximum === 1000);
+assert.ok(worker.includes('./dreamscape-procedural.js') && worker.includes('./nexus-expert-council.js'));
+console.log('Dreamscape import policy contract PASS: upload, geometry, GLTF bounds, graph-depth, lifecycle, attachment-preview, schema and offline-cache guards.');
