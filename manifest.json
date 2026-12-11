@@ -1,7 +1,7 @@
 {
-  "name": "STELLAR 4.6 — NEXUS Intelligence Universe",
-  "short_name": "STELLAR 4.6",
-  "description": "STELLAR NEXUS personal intelligence universe; MindCorpus local-first knowledge archive + DREAMSCAPE Native AI: dream journal, multidimensional scoring, evidence ledger, experiments, multimodal capture, pattern detection, life timeline, knowledge base and research studio",
+  "name": "STELLAR 4.6 · DREAMSPACE AI",
+  "short_name": "DREAMSPACE",
+  "description": "STELLAR DREAMSPACE: дневник снов, процедурный 3D и опциональный локальный ИИ (WebLLM). При режиме WebLLM данные обрабатываются на устройстве; для офлайн-ИИ нужны vendor/web-llm и веса модели. Облачные провайдеры — только при явном выборе.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

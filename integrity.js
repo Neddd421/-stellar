@@ -57,6 +57,8 @@ S.modules.integrity = (() => {
     const payload = {
       ...safeData,
       _exportMeta: {
+        product: 'STELLAR DREAMSPACE AI',
+        dreamspaceVersion: '4.6.1-dreamspace',
         app: 'STELLAR',
         version: '2.0.0',
         exportedAt: new Date().toISOString(),
@@ -72,7 +74,7 @@ S.modules.integrity = (() => {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'stellar-full-' + S.utils.today() + '.json';
+    a.download = 'dreamspace-full-' + S.utils.today() + '.json';
     a.click();
     S.store.updateData(d => {
       d.backupMeta = d.backupMeta || {};

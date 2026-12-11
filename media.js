@@ -12,10 +12,10 @@ S.modules.media = (() => {
     el.innerHTML = `
       <div class="view-head"><div>
         <div class="view-title">Медиа</div>
-        <div class="view-sub">Оригиналы, аудио, изображения, PDF и 3D-референсы хранятся раздельно в IndexedDB. Файлы можно привязывать к конкретному сну.</div>
+        <div class="view-sub">Оригиналы, чертежи (PNG/JPG/WEBP/SVG/PDF/DXF), аудио и 3D-референсы хранятся локально в IndexedDB. Можно привязать к сну и использовать как overlay в 3D-сцене. Автоматическое CAD-распознавание не заявляется.</div>
       </div></div>
       <div class="card" style="margin-bottom:12px">
-        <div class="form-row"><label>Файл</label><input type="file" id="medFile" accept="image/*,audio/*,.glb,.gltf,.obj,.stl,.json,.bin,.pdf,.svg"></div>
+        <div class="form-row"><label>Файл</label><input type="file" id="medFile" accept="image/*,audio/*,.glb,.gltf,.obj,.stl,.json,.bin,.pdf,.svg,.dxf,.webp,.jpg,.jpeg,.png"></div>
         <div class="form-row"><label>Привязка к сну</label>
           <select id="medDream"><option value="">—</option>${dreams.map(d=>`<option value="${d.id}">${esc((d.title||'').slice(0,40))}</option>`).join('')}</select>
         </div>
@@ -75,5 +75,37 @@ S.modules.media = (() => {
     S.router.navigate('media');
   }
 
-  return { render, upload, open, remove };
+  
+  function listDrawings(dreamId) {
+    const media = (S.store.data().media || []).filter(m => {
+      const t = String(m.mime || m.type || m.name || '').toLowerCase();
+      const isImage = /image\/|png|jpe?g|webp|svg|pdf|dxf/.test(t);
+      if (!isImage) return false;
+      if (dreamId) return m.dreamId === dreamId;
+      return true;
+    });
+    return media;
+  }
+
+  function bindingInfo(rec) {
+    return {
+      id: rec.id,
+      dreamId: rec.dreamId || null,
+      name: rec.name || rec.filename || 'drawing',
+      mime: rec.mime || '',
+      // Overlay params are user-controlled; defaults are neutral.
+      overlay: rec.overlay || {
+        enabled: true,
+        scale: 1,
+        plane: 'xz',
+        position: [0, 0.01, 0],
+        rotation: [ -Math.PI / 2, 0, 0 ],
+        opacity: 0.65
+      }
+    };
+  }
+
+
+  return {
+    listDrawings, bindingInfo, render, upload, open, remove };
 })();

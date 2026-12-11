@@ -9,13 +9,13 @@ vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'db.js'), 'utf8'), context, { filename: 'db.js' });
 const db = context.S.db;
 assert.equal(db.defaultData().settings.stellaProvider, 'auto');
-assert.equal(db.defaultData().settings.dreamscapeAIProvider, 'auto');
+assert.equal(db.defaultData().settings.dreamscapeAIProvider, 'embedded'); // DREAMSPACE local-first default
 const legacyLocal = db.migrate({ settings: {}, dreams: [] });
 assert.equal(legacyLocal.settings.stellaProvider, 'webllm');
-assert.equal(legacyLocal.settings.dreamscapeAIProvider, 'webllm');
+assert.equal(legacyLocal.settings.dreamscapeAIProvider, 'embedded');
 const legacyEndpoint = db.migrate({ settings: { stellaEndpoint: 'http://localhost:1234/v1/chat/completions' }, dreams: [] });
 assert.equal(legacyEndpoint.settings.stellaProvider, 'legacy-endpoint');
-assert.equal(legacyEndpoint.settings.dreamscapeAIProvider, 'webllm');
+assert.equal(legacyEndpoint.settings.dreamscapeAIProvider, 'embedded');
 const savedCloud = db.migrate({ settings: { stellaProvider: 'anthropic', dreamscapeAIProvider: 'gemini' }, dreams: [] });
 assert.equal(savedCloud.settings.stellaProvider, 'anthropic');
 assert.equal(savedCloud.settings.dreamscapeAIProvider, 'gemini');

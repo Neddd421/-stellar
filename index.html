@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>STELLAR v4.6 — NEXUS Personal Intelligence Universe</title>
+<title>STELLAR v4.6 · DREAMSPACE AI — локальная реконструкция сновидений</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -18,7 +18,7 @@
 <div id="app">
   <header class="app-header">
     <button class="icon-btn sidebar-toggle" id="btnSidebar" aria-label="Меню">☰</button>
-    <div class="brand"><span class="brand-mark"></span><span class="brand-text">STELLAR <span style="font-weight:500;opacity:.65;font-size:.82em">v4.6</span></span></div>
+    <div class="brand"><span class="brand-mark"></span><span class="brand-text">STELLAR <span style="font-weight:500;opacity:.65;font-size:.82em">v4.6 · DREAMSPACE</span></span></div>
     <div class="header-mid"><div class="command-hint">Cognitive Observatory</div></div>
     <div class="header-actions">
       <input id="hdrSearch" placeholder="Поиск…" style="max-width:140px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:inherit;font-size:.8rem" onkeydown="if(event.key==='Enter')S.modules.search.fromHeader()">
@@ -28,15 +28,21 @@
   </header>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <nav class="sidebar" id="sidebar">
-    <div class="nav-label">01 · Обзор</div>
+    <div class="nav-label">00 · DREAMSPACE AI</div>
     <button class="nav-item active" data-view="dashboard"><span class="nav-ico">◈</span> Главная</button>
+    <button class="nav-item" data-view="journal"><span class="nav-ico">▤</span> Дневник сновидений</button>
+    <button class="nav-item" data-view="dreamsim"><span class="nav-ico">◉</span> 3D Worlds</button>
+    <button class="nav-item" data-view="entities"><span class="nav-ico">◇</span> Персонажи и сущности</button>
+    <button class="nav-item" data-view="stella"><span class="nav-ico">✧</span> AI Models / Stella</button>
+    <button class="nav-item" data-view="media"><span class="nav-ico">◻</span> Чертежи и медиа</button>
+    <button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span> Настройки</button>
+    <div class="nav-label">01 · Обзор</div>
     <button class="nav-item" data-view="profile"><span class="nav-ico">◉</span> Профиль сновидений</button>
     <button class="nav-item" data-view="digest"><span class="nav-ico">☰</span> Дайджест</button>
     <button class="nav-item" data-view="session"><span class="nav-ico">◎</span> Сессия</button>
     <button class="nav-item" data-view="night"><span class="nav-ico">☾</span> Эпизод ночи</button>
     <button class="nav-item" data-view="insights"><span class="nav-ico">✦</span> Инсайты</button>
     <div class="nav-label">02 · Мои сны</div>
-    <button class="nav-item" data-view="journal"><span class="nav-ico">▤</span> Дневник и архив</button>
     <button class="nav-item" data-view="sleep"><span class="nav-ico">☾</span> Сон и отдых</button>
     <button class="nav-item" data-view="search"><span class="nav-ico">⌕</span> Поиск</button>
     <button class="nav-item" data-view="media"><span class="nav-ico">◻</span> Медиа</button>
@@ -153,6 +159,9 @@
 <script src="dreamscape-schema.js"></script>
 <script src="dreamscape-procedural.js"></script>
 <script src="dreamscape-local-ai.js"></script>
+<script src="dreamscape-embedded-ai.js"></script>
+<script src="dreamscape-memory.js"></script>
+<script src="dreamscape-diagnostics.js"></script>
 <script src="dreamsim.js"></script>
 <script src="chains.js"></script>
 <script src="radar.js"></script>

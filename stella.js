@@ -39,13 +39,13 @@ S.modules.stella = (() => {
         <button class="btn" onclick="S.modules.stella.saveCfg()">Сохранить</button>
       </div>
       <div class="card" style="margin-bottom:12px;border:1px solid var(--accent,#8b7cf6)">
-        <div class="card-h">DREAMSCAPE · AI provider</div>
-        <p class="view-sub">Можно выбрать облачный провайдер через серверный proxy или оставить локальный WebLLM. При облачной генерации описание сна и контекст отправляются выбранному провайдеру; локальный режим обрабатывает их на устройстве. Для локального режима нужны WebGPU, bundle и веса модели.</p>
-        <div class="form-row"><label>Провайдер Dreamscape</label><select id="dsProvider"><option value="auto" ${(s.dreamscapeAIProvider||'auto')==='auto'?'selected':''}>Автоматически · server .env</option><option value="openai" ${(s.dreamscapeAIProvider||'auto')==='openai'?'selected':''}>OpenAI</option><option value="anthropic" ${s.dreamscapeAIProvider==='anthropic'?'selected':''}>Anthropic</option><option value="gemini" ${s.dreamscapeAIProvider==='gemini'?'selected':''}>Google Gemini</option><option value="webllm" ${s.dreamscapeAIProvider==='webllm'?'selected':''}>Локальный WebLLM</option></select></div>
+        <div class="card-h">DREAMSPACE · AI provider (local-first)</div>
+        <p class="view-sub"><strong>По умолчанию — локальный WebLLM.</strong> Описание сна и контекст обрабатываются только на устройстве. Облачные провайдеры — явная опция; при их выборе данные уходят выбранному сервису. Для локального режима нужны WebGPU, same-origin WebLLM bundle и предварительно закэшированные веса модели.</p>
+        <div class="form-row"><label>Провайдер Dreamscape</label><select id="dsProvider"><option value="embedded" ${(s.dreamscapeAIProvider||'embedded')==='embedded'?'selected':''}>Встроенный JS-анализатор · офлайн всегда</option><option value="webllm" ${s.dreamscapeAIProvider==='webllm'?'selected':''}>Локальный WebLLM · нейросеть</option><option value="auto" ${s.dreamscapeAIProvider==='auto'?'selected':''}>Автоматически · server .env</option><option value="openai" ${s.dreamscapeAIProvider==='openai'?'selected':''}>OpenAI (облако)</option><option value="anthropic" ${s.dreamscapeAIProvider==='anthropic'?'selected':''}>Anthropic (облако)</option><option value="gemini" ${s.dreamscapeAIProvider==='gemini'?'selected':''}>Google Gemini (облако)</option></select></div>
         <div class="form-row"><label>Локальная модель (для WebLLM)</label><select id="dsLocalModel"><option value="Qwen3-1.7B-q4f16_1-MLC" ${((s.dreamscapeAIModel||'Qwen3-1.7B-q4f16_1-MLC')==='Qwen3-1.7B-q4f16_1-MLC')?'selected':''}>Qwen3 1.7B · рекомендуемая</option><option value="Qwen3-0.6B-q4f16_1-MLC" ${(s.dreamscapeAIModel==='Qwen3-0.6B-q4f16_1-MLC')?'selected':''}>Qwen3 0.6B · облегчённая</option></select></div>
         <div class="form-row"><label><input id="dsAllowRemoteRuntime" type="checkbox" ${s.dreamscapeAllowRemoteRuntime === true ? 'checked' : ''}> Разрешить загрузку WebLLM runtime с CDN, если локальный bundle отсутствует</label><p class="view-sub">Выключено по умолчанию. При включении скачивается только runtime; модельные веса также должны быть предварительно закэшированы для полностью офлайн-старта.</p></div>
-        <div class="form-row"><label>Системный промпт DREAMSCAPE</label><textarea id="dsLocalSystemPrompt" rows="12" style="min-height:220px">${esc(s.dreamscapeAISystemPrompt || window.S?.DREAMSCAPE_SYSTEM_PROMPT || '')}</textarea><p class="view-sub">Постоянная роль модели: достоверность реконструкции, пространственный анализ, сцены, события, режимы Faithful / Creative / Spatial / Exploration / Memory и строгий JSON. Можно редактировать.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="S.modules.stella.saveDreamscapeCfg()">Сохранить настройки</button><button class="btn" onclick="S.modules.stella.testDreamscapeLocal()">Проверить WebGPU</button><button class="btn" onclick="S.modules.stella.loadDreamscapeLocalAI()">Загрузить модель</button><button class="btn" onclick="S.modules.stella.unloadDreamscapeLocalAI()">Выгрузить из памяти</button><button class="btn" onclick="S.modules.stella.resetDreamscapePrompt()">Сбросить промпт</button></div>
+        <div class="form-row"><label>Системный промпт DREAMSPACE</label><textarea id="dsLocalSystemPrompt" rows="12" style="min-height:220px">${esc(s.dreamscapeAISystemPrompt || window.S?.DREAMSCAPE_SYSTEM_PROMPT || '')}</textarea><p class="view-sub">Постоянная роль модели: достоверность реконструкции, сохранение неопределённости, пространственный анализ, строгий JSON. Не выдумывать размеры, материалы, цвета и отсутствующие объекты.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="S.modules.stella.saveDreamscapeCfg()">Сохранить настройки</button><button class="btn" onclick="S.modules.stella.testDreamscapeLocal()">Проверить WebGPU</button><button class="btn" onclick="S.modules.stella.loadDreamscapeLocalAI()">Загрузить модель</button><button class="btn" onclick="S.modules.stella.stopDreamscapeLocalAI()">Остановить генерацию</button><button class="btn" onclick="S.modules.stella.unloadDreamscapeLocalAI()">Выгрузить из памяти</button><button class="btn" onclick="S.modules.stella.runDreamscapeDiagnostics()">Диагностика</button><button class="btn" onclick="S.modules.stella.resetDreamscapePrompt()">Сбросить промпт</button></div>
         <p class="view-sub" id="dsLocalStatus" style="margin-top:10px">Нужны WebGPU, bundle ./vendor/web-llm/index.js и предварительно загруженные веса. ZIP не содержит bundle и веса; до их установки локальная модель не стартует. CDN fallback выключен по умолчанию.</p>
       </div>
       <div class="card" style="margin-bottom:12px">
@@ -371,6 +371,46 @@ S.modules.stella = (() => {
       q.value = 'Прокомментируй эксперимент «' + ex.title + '». Гипотеза: ' + (ex.hypothesis||'—') + '. Метрика: ' + (ex.metric||'—') + '. Статус: ' + ex.status + '. Не утверждай причинность.';
     }, 50);
   }
-  return { render, saveCfg, saveDreamscapeCfg, testDreamscapeLocal, loadDreamscapeLocalAI, unloadDreamscapeLocalAI, resetDreamscapePrompt, checkCloudProviders, ask, askCouncil, usePreset, explainDream, compareSelected, askAboutDream, askAboutEntity, askAboutExperiment };
+
+
+  function stopDreamscapeGeneration(){
+    try{ window.DREAMSCAPE_LOCAL_AI?.stopGeneration?.(); S.utils?.toast?.('Запрос на остановку отправлен (между шагами load/generate)'); }
+    catch(e){ S.utils?.toast?.('Стоп: '+e.message); }
+  }
+  
+  function stopDreamscapeLocalAI(){
+    try{
+      window.DREAMSCAPE_LOCAL_AI?.stopGeneration?.();
+      S.utils?.toast?.('Запрошена остановка генерации');
+      const status=document.getElementById('dsLocalStatus');
+      if(status) status.textContent='Остановка генерации запрошена (флаг cancelled).';
+    }catch(e){S.utils?.toast?.(e.message);}
+  }
+
+  async function runDreamscapeDiagnostics(){
+    const status=document.getElementById('dsLocalStatus');
+    if(status)status.textContent='Собираю диагностику…';
+    try{
+      const report=S.dreamscape?.diagnostics?.fullReport
+        ? await S.dreamscape.diagnostics.fullReport()
+        : (window.DREAMSCAPE_LOCAL_AI?.diagnostics?await window.DREAMSCAPE_LOCAL_AI.diagnostics():window.DREAMSCAPE_LOCAL_AI?.capability?.());
+      const tips=S.dreamscape?.diagnostics?.recommendPerformance?.(report)||[];
+      const lines=[
+        'WebGPU: '+(report?.webgpu||report?.ai?.webgpu?'да':'нет'),
+        'Runtime: '+(report?.runtimeSource||report?.ai?.runtimeSource||'—'),
+        'Модель: '+(report?.activeModel||report?.ai?.activeModel||'не загружена'),
+        'Сны: '+(report?.counts?.dreams??'—')+', сцены: '+(report?.counts?.scenes??'—'),
+        'Сложность: '+(report?.complexity?.level||'—'),
+        ...(report?.notes||[]),
+        ...tips.map(t=>'• '+t)
+      ];
+      if(status)status.textContent=lines.join(' · ');
+      S.utils?.toast?.('Диагностика обновлена');
+    }catch(e){
+      if(status)status.textContent='Ошибка диагностики: '+e.message;
+    }
+  }
+
+  return { render, saveCfg, saveDreamscapeCfg, testDreamscapeLocal, loadDreamscapeLocalAI, unloadDreamscapeLocalAI, stopDreamscapeLocalAI, runDreamscapeDiagnostics, stopDreamscapeGeneration, resetDreamscapePrompt, checkCloudProviders, ask, askCouncil, usePreset, explainDream, compareSelected, askAboutDream, askAboutEntity, askAboutExperiment };
 
 })();

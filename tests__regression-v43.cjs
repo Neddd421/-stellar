@@ -105,7 +105,7 @@ const root = path.resolve(__dirname);
   vm.runInNewContext(source, context);
   let installError = false, installPromise; listeners.install({ waitUntil: p => { installPromise = p; } }); try { await installPromise; } catch { installError = true; }
   assert.equal(installError, true);
-  assert.ok(deleted.includes('stellar-v4-6'));
+  assert.ok(deleted.includes('stellar-v4-6-dreamspace') || deleted.includes('stellar-v4-6'));
   assert.equal(skippedWaiting, 0, 'worker must not activate after incomplete precache');
   addAllFails = false;
   listeners.install({ waitUntil: p => { installPromise = p; } }); await installPromise;
